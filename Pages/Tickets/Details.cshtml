@@ -1,0 +1,20 @@
+@page "{id:int}"
+@model helpdesk.Pages.Tickets.DetailsModel
+@{
+    ViewData["Title"] = Model.Ticket.Title;
+    var canManage = User.IsInRole("Administrador") || User.IsInRole("Agente") && Model.Ticket.AssignedAgentId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+}
+<div class="d-flex justify-content-between align-items-start mb-3"><div><h1>@Model.Ticket.Title</h1><span class="badge text-bg-primary me-2">Prioridad: @(Model.Ticket.Priority == TicketPriority.SPlus ? "S+" : Model.Ticket.Priority.ToString())</span><span class="badge text-bg-secondary">@Model.Ticket.Status.ToString().Replace("EnProgreso", "En progreso")</span></div><a asp-page="Index">Volver</a></div>
+<div class="card mb-4"><div class="card-body"><p class="mb-0">@Model.Ticket.Description</p></div><div class="card-footer text-muted small">Creado @Model.Ticket.CreatedAt.ToLocalTime().ToString("g") · Actualizado @Model.Ticket.UpdatedAt.ToLocalTime().ToString("g")</div></div>
+<h2 class="h4">Comentarios</h2>
+@if (Model.Ticket.Comments.Count == 0) { <p class="text-muted">Todavía no hay comentarios.</p> }
+@foreach (var comment in Model.Ticket.Comments) { <div class="border rounded p-3 mb-2"><div>@comment.Text</div><small class="text-muted">@comment.CreatedAt.ToLocalTime().ToString("g")</small></div> }
+@if (Model.Ticket.Status != TicketStatus.Cerrado)
+{
+    <form method="post" asp-page-handler="Comment" class="mb-4"><label asp-for="CommentText" class="form-label">Añadir comentario</label><textarea asp-for="CommentText" class="form-control" rows="3"></textarea><span asp-validation-for="CommentText" class="text-danger"></span><button class="btn btn-primary mt-2">Publicar</button></form>
+}
+@if (canManage)
+{
+    <div class="row g-3 mt-2"><div class="col-md-6"><form method="post" asp-page-handler="Status"><label asp-for="NewStatus" class="form-label">Estado</label><select asp-for="NewStatus" asp-items="Html.GetEnumSelectList<TicketStatus>()" class="form-select"></select><button class="btn btn-outline-primary mt-2">Actualizar estado</button></form></div><div class="col-md-6"><form method="post" asp-page-handler="Assign"><label asp-for="AssignedAgentId" class="form-label">Asignar a agente</label><select asp-for="AssignedAgentId" class="form-select"><option value="">Selecciona un agente</option>@foreach (var agent in Model.Agents) { <option value="@agent.Id">@agent.Email</option> }</select><button class="btn btn-outline-primary mt-2">Asignar</button></form></div></div>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

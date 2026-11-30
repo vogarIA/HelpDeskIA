@@ -1,0 +1,8 @@
+@page
+@model helpdesk.Pages.Notifications.IndexModel
+@{
+    ViewData["Title"] = "Notificaciones";
+}
+<h1>Notificaciones</h1>
+@if (Model.Items.Count == 0) { <div class="alert alert-info">No tienes notificaciones.</div> }
+else { <div class="list-group">@foreach (var item in Model.Items) { <a class="list-group-item list-group-item-action" asp-page="/Tickets/Details" asp-route-id="@item.TicketId"><div>@item.Message</div><small class="text-muted">@item.CreatedAt.ToLocalTime().ToString("g")</small></a> }</div> }

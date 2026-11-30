@@ -1,0 +1,10 @@
+@page
+@model helpdesk.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Usuarios";
+}
+<h1>Usuarios</h1>
+@if (Model.Message is not null) { <div class="alert alert-success">@Model.Message</div> }
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row g-4"><div class="col-lg-5"><div class="card"><div class="card-body"><h2 class="h5">Crear usuario</h2><form method="post"><div class="mb-3"><label asp-for="Input.Email" class="form-label">Correo</label><input asp-for="Input.Email" class="form-control" /><span asp-validation-for="Input.Email" class="text-danger"></span></div><div class="mb-3"><label asp-for="Input.Password" class="form-label">Contraseña</label><input asp-for="Input.Password" type="password" class="form-control" /><span asp-validation-for="Input.Password" class="text-danger"></span></div><div class="mb-3"><label asp-for="Input.Role" class="form-label">Rol</label><select asp-for="Input.Role" class="form-select"><option>Solicitante</option><option>Agente</option><option>Administrador</option></select></div><button class="btn btn-primary">Crear usuario</button></form></div></div></div><div class="col-lg-7"><div class="table-responsive"><table class="table"><thead><tr><th>Correo</th><th>Confirmado</th></tr></thead><tbody>@foreach (var user in Model.Users) { <tr><td>@user.Email</td><td>@(user.EmailConfirmed ? "Sí" : "No")</td></tr> }</tbody></table></div></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

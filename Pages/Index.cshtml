@@ -1,0 +1,17 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+<div class="py-5 text-center">
+    <h1 class="display-5 fw-bold">Soporte técnico, más sencillo</h1>
+    <p class="lead text-muted">Gestiona tus solicitudes de soporte desde un único lugar.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-primary btn-lg" asp-page="/Tickets/Index">Ir a mis tickets</a>
+    }
+    else
+    {
+        <a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
+    }
+</div>
