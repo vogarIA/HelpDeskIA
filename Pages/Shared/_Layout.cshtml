@@ -26,17 +26,7 @@
                         }
                     }
                 </ul>
-                <div class="d-flex align-items-center gap-2">
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <span class="text-white small">@User.Identity.Name</span>
-                        <form method="post" asp-area="Identity" asp-page="/Account/Logout"><button class="btn btn-outline-light btn-sm" type="submit">Salir</button></form>
-                    }
-                    else
-                    {
-                        <a class="btn btn-outline-light btn-sm" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
-                    }
-                </div>
+                <partial name="_LoginPartial" />
             </div>
         </div>
     </nav>
