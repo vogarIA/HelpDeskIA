@@ -1,0 +1,36 @@
+@page "{id:int}"
+@model helpdesk.Pages.Tickets.EditModel
+@{
+    ViewData["Title"] = "Editar ticket";
+}
+<h1>Editar ticket</h1>
+<p class="text-muted">Actualiza la información de la solicitud.</p>
+<form method="post" class="col-lg-8">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Ticket.Id" />
+    <div class="mb-3">
+        <label asp-for="Ticket.Title" class="form-label">Nombre del ticket</label>
+        <input asp-for="Ticket.Title" class="form-control" />
+        <span asp-validation-for="Ticket.Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Ticket.Priority" class="form-label">Nivel de prioridad</label>
+        <select asp-for="Ticket.Priority" class="form-select">
+            <option value="D">D - Baja</option>
+            <option value="C">C</option>
+            <option value="B">B</option>
+            <option value="A">A</option>
+            <option value="S">S</option>
+            <option value="SPlus">S+ - Extrema urgencia</option>
+        </select>
+        <span asp-validation-for="Ticket.Priority" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Ticket.Description" class="form-label">Descripción</label>
+        <textarea asp-for="Ticket.Description" class="form-control" rows="7"></textarea>
+        <span asp-validation-for="Ticket.Description" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Guardar cambios</button>
+    <a class="btn btn-outline-secondary" asp-page="Details" asp-route-id="@Model.Ticket.Id">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

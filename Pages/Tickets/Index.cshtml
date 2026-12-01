@@ -18,7 +18,24 @@ else
         <tbody>
         @foreach (var ticket in Model.Tickets)
         {
-            <tr><td>@ticket.Title</td><td><span class="badge text-bg-primary">@(ticket.Priority == TicketPriority.SPlus ? "S+" : ticket.Priority.ToString())</span></td><td><span class="badge text-bg-secondary">@ticket.Status.ToString().Replace("EnProgreso", "En progreso")</span></td><td>@ticket.UpdatedAt.ToLocalTime().ToString("g")</td><td><a asp-page="Details" asp-route-id="@ticket.Id">Ver</a></td></tr>
+            var canManage = User.IsInRole("Administrador") ||
+                User.IsInRole("Agente") && ticket.AssignedAgentId == Model.CurrentUserId;
+            <tr>
+                <td>@ticket.Title</td>
+                <td><span class="badge text-bg-primary">@(ticket.Priority == TicketPriority.SPlus ? "S+" : ticket.Priority.ToString())</span></td>
+                <td><span class="badge text-bg-secondary">@ticket.Status.ToString().Replace("EnProgreso", "En progreso")</span></td>
+                <td>@ticket.UpdatedAt.ToLocalTime().ToString("g")</td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" asp-page="Details" asp-route-id="@ticket.Id">Ver</a>
+                    @if (canManage)
+                    {
+                        <a class="btn btn-sm btn-outline-secondary" asp-page="Edit" asp-route-id="@ticket.Id">Editar</a>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@ticket.Id" class="d-inline" onsubmit="return confirm('¿Eliminar este ticket?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+                    }
+                </td>
+            </tr>
         }
         </tbody>
     </table></div>

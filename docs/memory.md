@@ -6,7 +6,7 @@
 
 ## Estado actual
 - Spec activo: ninguno
-- Última tarea completada: habilitación del inicio de sesión con ASP.NET Core Identity.
+- Última tarea completada: notificaciones internas a todos los usuarios al crear tickets.
 - Siguiente paso: ninguno para esta tarea.
 
 ## Specs
@@ -16,6 +16,7 @@
 ## Decisiones
 <!-- Respuestas del usuario a preguntas y elecciones de diseño. Una por entrada. -->
 <!-- - AAAA-MM-DD · [spec 001] Pregunta → Decisión. Motivo. -->
+- 2026-11-30 · [notificaciones] Creación de tickets → La notificación interna se envía a todos los usuarios registrados, sin filtrar por rol ni agente asignado.
 - 2026-11-30 · [autenticación] Inicio de sesión → Se utiliza la interfaz predeterminada de ASP.NET Core Identity mediante `/Identity/Account/Login`, con cookies y cuentas locales.
 - 2026-11-30 · [tickets] Prioridad → Cada ticket tiene un nivel `D`, `C`, `B`, `A`, `S` o `S+`; `D` es la prioridad predeterminada y `S+` representa extrema urgencia.
 - 2026-11-26 · [configuración] Base de datos → SQL Server LocalDB `(localdb)\MSSQLLocalDB`, base `HelpDeskIA`, autenticación Windows, `Trusted_Connection=True` y `TrustServerCertificate=True`.
